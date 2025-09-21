@@ -30,6 +30,9 @@ function NavBar() {
               About Us
             </Nav.Link>
             <Nav.Link as={Link} to="/developers">Developers</Nav.Link>
+            <Nav.Link as={Link} to="/notes" className="px-lg-3">
+              Notes
+            </Nav.Link>
           </Nav>
         </Navbar.Collapse>
         {/* Right section with heart icon and connect wallet button */}

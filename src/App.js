@@ -13,6 +13,7 @@ import Developers from "./pages/Developers";
 import Footer from "./pages/Footer";
 import Header from "./pages/Header";
 import Join from "./pages/Join";
+import NotesPage from "./pages/Notes";
 import Partners from "./pages/Partners";
 import Properties from "./pages/Properties";
 import Subscribe from "./pages/Subscribe";
@@ -47,6 +48,7 @@ function App() {
           <Route path="/properties" element={<Properties />} />
           <Route path="/developers" element={<Developers />} />
           <Route path="/about" element={<AboutUs />} />
+          <Route path="/notes" element={<NotesPage />} />
         </Routes>
         <Footer />
       </BrowserRouter>

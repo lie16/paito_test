@@ -1,5 +1,6 @@
 // Import necessary modules
 const express = require('express'); // The main framework for building the web server.
+const cors = require('cors'); // Import the cors middleware.
 const path = require('path'); // A Node.js module for working with file and directory paths.
 const bodyParser = require('body-parser'); // Middleware to parse incoming request bodies.
 const cookieParser = require('cookie-parser'); // Middleware to parse cookies attached to the client request.
@@ -23,10 +24,18 @@ if (process.env.NODE_ENV !== 'production') {
 app.use(express.json());
 // Parse cookies from the HTTP request and make them available in req.cookies.
 app.use(cookieParser());
+// CORS options to allow requests from your React app's domain.
+const corsOptions = {
+    origin: ['http://localhost:3000'], // Replace with your frontend's actual origin
+    // credentials: true, // Allow cookies to be sent with requests
+    optionsSuccessStatus: 200 // Some legacy browsers (IE11, various SmartTVs) choke on 204
+};
+
 // Parse URL-encoded bodies (e.g., from HTML forms). The `extended: true` allows for rich objects and arrays to be encoded.
 app.use(bodyParser.urlencoded({ extended: true }));
 // Enable the application to accept and process file uploads.
 app.use(fileUpload());
+app.use(cors(corsOptions));
 
 // Import routes
 // These files define the API endpoints for different parts of the application.
