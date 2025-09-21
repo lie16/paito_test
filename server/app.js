@@ -34,6 +34,7 @@ const user = require('./routes/userRoute'); // Routes for user authentication an
 const product = require('./routes/productRoute'); // Routes for products (e.g., create, get, update properties).
 const order = require('./routes/orderRoute'); // Routes for handling orders or transactions.
 const payment = require('./routes/paymentRoute'); // Routes for processing payments.
+const notes = require('./routes/notesRoute');
 
 // Mount routes
 // This tells the app to use the imported route handlers for any request that starts with '/api/v1'.
@@ -41,6 +42,7 @@ app.use('/api/v1', user);
 app.use('/api/v1', product);
 app.use('/api/v1', order);
 app.use('/api/v1', payment);
+app.use('/api/v1', notes);
 
 // deployment
 // This section handles serving the frontend (React app) in a production environment.

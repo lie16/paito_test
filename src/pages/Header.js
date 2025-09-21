@@ -1,8 +1,8 @@
-import { Button, Card, Container } from "react-bootstrap";
 import "bootstrap/dist/css/bootstrap.min.css";
-import CountDown from "../components/functions/CountDown";
 import { motion } from "framer-motion";
+import { Button, Card, Container } from "react-bootstrap";
 import AnimationTitles from "../components/functions/AnimationTitles";
+import CountDown from "../components/functions/CountDown";
 
 // Loading component (named Header.js in the file system) displays the main header section with a call to action, statistics, and property cards.
 function Loading() {

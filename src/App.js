@@ -6,16 +6,31 @@
  */
 
 // Import necessary modules from react-router-dom and component pages
-import { BrowserRouter } from "react-router-dom";
-import AboutUs from "./pages/AboutUs";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import NavBar from "./components/navbar/Navbar";
+import AboutUs from "./pages/AboutUs";
 import Developers from "./pages/Developers";
 import Footer from "./pages/Footer";
+import Header from "./pages/Header";
 import Join from "./pages/Join";
-import Loading from "./pages/Header";
 import Partners from "./pages/Partners";
 import Properties from "./pages/Properties";
 import Subscribe from "./pages/Subscribe";
+
+// A simple component for the main landing page
+function HomePage() {
+  return (
+    <>
+      <Header />
+      <Partners />
+      <Properties />
+      <AboutUs />
+      <Developers />
+      <Join />
+      <Subscribe />
+    </>
+  );
+}
 
 // The main App component
 function App() {
@@ -23,23 +38,16 @@ function App() {
     <>
       {/* Set up the browser router for navigation */}
       <BrowserRouter>
-        {/* Render the navigation bar */}
+        {/* NavBar and Footer can be outside Routes to appear on every page */}
         <NavBar />
-        {/* Render the header/loading section */}
-        <Loading />
-        {/* Render the partners section */}
-        <Partners />
-        {/* Render the properties section */}
-        <Properties />
-        {/* Render the about us section */}
-        <AboutUs />
-        {/* Render the developers section */}
-        <Developers />
-        {/* Render the join section */}
-        <Join />
-        {/* Render the subscribe section */}
-        <Subscribe />
-        {/* Render the footer */}
+        <Routes>
+          {/* Route for the home page */}
+          <Route path="/" element={<HomePage />} />
+          {/* You can add routes for other pages here */}
+          <Route path="/properties" element={<Properties />} />
+          <Route path="/developers" element={<Developers />} />
+          <Route path="/about" element={<AboutUs />} />
+        </Routes>
         <Footer />
       </BrowserRouter>
     </>
